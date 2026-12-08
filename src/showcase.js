@@ -2,7 +2,7 @@ import { ProjectDetails, projectDisplayTitle } from './components/ProjectDetails
 import { WorkCategory, workCategories } from './components/WorkCategory.js';
 import { ProjectGallery } from './components/ProjectGallery.js';
 import { WorkShowcase } from './components/WorkShowcase.js';
-import { ServiceCards, ServicesView } from './components/Services.js';
+import { ServiceCards, ServicesView } from './components/Services.js?v=20261208h';
 import { el } from './lib/dom.js';
 import { Button, Badge, Field, Tabs, BookmarkNav, PageHeader, SkillCard, ProjectCard, Pagination, SelectFilter, EmptyState, Notice, DetailPanel, ExperienceTable, ContactCard } from './components/index.js';
 import { IntroHero } from './components/IntroHero.js';
