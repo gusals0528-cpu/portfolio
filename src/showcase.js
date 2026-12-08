@@ -125,7 +125,7 @@ function render() {
     el('div', { className: 'wordmark' }, el('span', { className: 'monogram', 'aria-hidden': 'true' }, 'R'), el('span', {}, 'REEGLE | 김현민', el('small', {}, 'EDUCATION & MAKER'))),
     Button({ label: '문의하기', icon: 'mail', variant: 'secondary', onClick: () => navigate('contact') })));
   const nav = el('nav', { className: 'container showcase-nav', 'aria-label': '포트폴리오 메뉴' }, Object.entries(labels).map(([key, label]) => el('button', { type: 'button', 'aria-current': key === section ? 'page' : undefined, onClick: () => navigate(key) }, label)));
-  const views = { home: homeView, services: () => ServicesView({ onContact: () => navigate('contact') }), projects: projectsView, experience: experienceView, controls: controlsView, contact: () => el('div', {}, PageHeader({ eyebrow: '04 / CONTACT', title: '강의·제작 문의', description: '코딩 강의와 3D 모델링 프로젝트를 함께 이야기합니다.' }), ContactCard({ email: publicContactEmail })) };
+  const views = { home: homeView, services: () => ServicesView({ onContact: () => navigate('contact'), onExample: () => showProject(projects.find(project => project.id === 'sprout-c-gyeonggi')) }), projects: projectsView, experience: experienceView, controls: controlsView, contact: () => el('div', {}, PageHeader({ eyebrow: '04 / CONTACT', title: '강의·제작 문의', description: '코딩 강의와 3D 모델링 프로젝트를 함께 이야기합니다.' }), ContactCard({ email: publicContactEmail })) };
   const content = views[section]();
   app.replaceChildren(header, nav, el('main', { className: 'container', id: 'main' }, content), el('footer', { className: 'site-footer' }, el('div', { className: 'container' }, el('span', {}, 'REEGLE | 김현민 · 교육 콘텐츠 · 키트 설계 · 강의'), el('span', {}, '이력서는 이메일로 요청해 주세요.'))));
   app.append(scrollTopButton);
