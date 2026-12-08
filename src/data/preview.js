@@ -22,8 +22,10 @@ projects.push(
   { id: 'diy-gif', title: 'DIY GIF 장치 전시', institution: '2025 메이커 페어 · 2026 헬로메이커', period: '2025.09 / 2026.09', role: '부스 운영', summary: 'DIY GIF 장치를 소개하고 부스를 운영한 제작·전시 활동.', tags: ['메이커', '전시'], category: 'making', skillIds: [] },
 );
 export const experience = [
-  ['2026.07 ~ 현재', '인천연수초등학교', '디지털튜터', 'AI 및 디지털 기기 활용 교육 지원'],
+  ['2026.07 ~ 2026.12', '인천연수초등학교', '디지털튜터', 'AI 및 디지털 기기 활용 교육 지원'],
   ['2026.06 ~ 2026.11', '한국항공대학교 산학협력단·고양특례시', '강사', '2026 고양시민 기후테크 아카데미'],
+  ['2026.11', '상지대학교 산업협력단', '디지털새싹 보조강사', '천안서여자중학교 3-1 · IoT 센서로 만드는 지능형 그린 시스템'],
+  ['2026.11', '브이리스브이리알', '디지털새싹 보조강사', '천안서여자중학교 3-4 · 코딩으로 완성하는 힐링메이커'],
   ['2026.10 ~ 현재', '한국로봇융합연구원', '디지털새싹 보조강사', '6축 로봇팔 가동 및 Python 언어 교육'],
   ['2026.05', '경북테크노파크', '연수 강사', '과학관 공동 개발 프로그램 강사연수'],
   ['2025.06 ~ 현재', '한국항공대학교 산학협력단', '디지털새싹 주강사', 'AI카메라, 로봇팔, Python 드론 제어'],
@@ -57,12 +59,13 @@ experience.splice(experience.findIndex(row => row.institution === '하남시청�
   classes: sproutClasses.filter(item => item[1] === '인천아라초등학교')
 });
 experience.find(row => row.institution === '한국로봇융합연구원').classes = [['2026.10', '동원동우고등학교', '협동로봇과 함께 떠나는 스마트 기술 탐험']];
+experience.find(row => row.institution === '상지대학교 산업협력단').classes = [['2026.11', '천안서여자중학교 3-1', 'IoT 센서로 만드는 지능형 그린 시스템 · 3차시씩 2회']];
+experience.find(row => row.institution === '브이리스브이리알').classes = [['2026.11', '천안서여자중학교 3-4', '코딩으로 완성하는 힐링메이커 · 3차시씩 2회']];
 experience.find(row => row.institution === '상지대학교 산학협력단').classes = [
   ['2023.12', '북원여자고등학교', '디지털새싹캠프_메이커캠프_RC카'],
   ['2023.12', '동해광희중학교', '디지털새싹캠프_메이커캠프_드론'],
 ];
 experience.forEach(row => { row.status = row.period.includes('현재') ? '진행 중' : ''; });
-experience[0].schedule = '2026.12 종료 예정';
 experience[1].status = '';
 
 // 작업 유형은 목록 필터와 카드 표시에 공통으로 사용한다.
@@ -97,7 +100,7 @@ const sproutProject = projects.find(project => project.id === 'digital-sprout');
 sproutProject.title = '디지털새싹 에듀테크 교육';
 sproutProject.tags = ['아두이노 기반', 'AI 리터러시', '피지컬 AI', '드론', '블록코딩', '파이썬 코딩', '로봇팔'];
 sproutProject.careerRows = experience.filter(row => row.role === '디지털새싹 주강사' || row.role === '디지털새싹 보조강사');
-sproutProject.institution = '한국로봇융합연구원 · 항공대 · 조선대 · 상지대';
+sproutProject.institution = '한국로봇융합연구원 · 항공대 · 조선대 · 상지대 · 브이리스브이리알';
 sproutProject.summary = '아두이노 기반 기기 활용, AI 리터러시·피지컬 AI, 드론·로봇팔 제어, 블록코딩·파이썬 코딩 등 각 주관기관의 교안에 맞는 에듀테크 교육 강사로 활동했습니다.';
 
 // 하남시청소년수련관 사례는 교안 제작과 강의를 함께 수행했다.
@@ -155,3 +158,4 @@ projects.push({
 experience.find(row => row.institution === '인천연수초등학교').description = 'AI·디지털 기기 활용 지원, 5학년 Canva 영상 제작 및 6학년 Gemini·AI 리터러시 수업·교안 제작';
 experience.push({ period: '2025.10', institution: '테크노파크', role: '강사 · 교안 제작',
   description: '과학관 연계 협력 프로그램 교구 3D 모델링·제작 및 강의' });
+
