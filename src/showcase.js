@@ -1,6 +1,5 @@
-import { ProjectDetails, projectDisplayTitle } from './components/ProjectDetails.js';
+import { ProjectDetails, projectDisplayTitle } from './components/ProjectDetails.js?v=20261208j';
 import { WorkCategory, workCategories } from './components/WorkCategory.js';
-import { ProjectGallery } from './components/ProjectGallery.js';
 import { WorkShowcase } from './components/WorkShowcase.js';
 import { ServiceCards, ServicesView } from './components/Services.js?v=20261208i';
 import { el } from './lib/dom.js';
