@@ -14,9 +14,12 @@ export function ServiceCards({ onSelect }) {
     el('p', { className: 'eyebrow' }, `0${index + 1} / ${service.title}`), el('h3', {}, service.need), el('p', { className: 'muted' }, service.summary),
     Button({ label: '작업 범위 보기', variant: 'ghost', icon: 'arrow', onClick: () => onSelect(service) }))));
 }
-export function ServicesView({ onContact }) {
+export function ServicesView({ onContact, onExample }) {
   return el('div', {}, PageHeader({ eyebrow: '01 / SERVICES', title: '교육에 필요한 일을, 필요한 만큼', description: '현재 갖고 있는 자료와 목표를 바탕으로 작업 범위를 함께 정합니다.' }),
-    el('div', { className: 'service-grid' }, services.map(service => el('section', { className: 'service-card' }, el('h2', {}, service.title), el('p', { className: 'muted' }, service.summary), el('ul', {}, service.outputs.map(text => el('li', {}, text))), Button({ label: '이 작업 문의하기', variant: 'secondary', onClick: onContact })))),
+    el('div', { className: 'service-grid' }, services.map(service => el('section', { className: 'service-card' }, el('h2', {}, service.title), el('p', { className: 'muted' }, service.summary), el('ul', {}, service.outputs.map(text => el('li', {}, text))),
+      el('div', { className: 'button-row' },
+        service.title === '교육용 키트 설계·제작' ? Button({ label: '대표 예시 보기', variant: 'primary', onClick: onExample }) : null,
+        Button({ label: '이 작업 문의하기', variant: 'secondary', onClick: onContact }))))),
     el('section', { className: 'more-history service-support' }, el('h2', {}, '기존 자료가 있어도 함께할 수 있습니다'),
       Disclosure({ title: '기존 교안이나 키트를 개선하고 싶어요', content: el('p', {}, '교육 대상에 맞는 난이도 조정, 신규 차시 구성, 실습 안내 개선, 출력 부품의 구조 수정을 협의합니다.') }),
       Disclosure({ title: '여러 기술을 연결한 수업이 필요해요', content: el('div', {},
@@ -24,3 +27,4 @@ export function ServicesView({ onContact }) {
         el('p', {}, 'AI·센서·데이터 분석·3D프린팅 중 어떤 기술을 사용할지는 교육 목표, 학습자의 수준, 보유 장비에 맞춰 조정합니다. 예를 들어 센서로 모은 데이터를 시각화하는 실습을 먼저 진행하고, 시간이 더 확보되면 센서를 담는 케이스를 3D프린팅으로 제작하는 활동을 이어갈 수 있습니다. 각 기술을 쓰는 이유를 학생이 이해하고 결과물에 적용할 수 있도록 실습 난이도와 분량을 세심하게 조정합니다.')) })),
     el('section', { className: 'more-history service-workflow' }, el('h2', {}, '협업 진행 과정'), el('p', { className: 'workflow' }, '상담 → 요구사항 협의 → 견적·일정 → 제작·진행 → 검수·전달'), el('p', { className: 'muted' }, '자료와 일정, 구현 난이도를 확인한 뒤 수행 범위와 결과물을 확정합니다.')));
 }
+
