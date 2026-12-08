@@ -8,7 +8,7 @@ import { Button, Badge, Field, Tabs, BookmarkNav, PageHeader, SkillCard, Project
 import { IntroHero } from './components/IntroHero.js';
 import { Disclosure } from './components/Disclosure.js';
 import { history as historyData } from './data/history.js?v=6cffa3b';
-import { skills, projects, experience, publicContactEmail } from './data/preview.js?v=20261208e';
+import { skills, projects, experience, publicContactEmail } from './data/preview.js?v=20261208f';
 
 const app = document.querySelector('#app');
 const labels = { home: '홈', services: '의뢰 가능한 작업', projects: '작업 사례', experience: '경력·이력' };
