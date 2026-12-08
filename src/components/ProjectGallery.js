@@ -60,10 +60,15 @@ export function ProjectGallery({ projectId, title }) {
   const galleryUrl = staticGallery
     ? new URL(staticGallery.content, document.baseURI)
     : `/api/project-images?id=${encodeURIComponent(projectId)}`;
-  fetch(galleryUrl).then(response => {
-    if (!response.ok) throw new Error('사진 목록을 불러오지 못했습니다.');
-    return response.json();
-  }).then(data => render(staticGallery ? data[projectId] ?? [] : data))
+  fetch(galleryUrl).then(async response => {
+    if (response.ok) return { data: await response.json(), staticGallery: Boolean(staticGallery) };
+    if (staticGallery) {
+      const fallback = await fetch(`/api/project-images?id=${encodeURIComponent(projectId)}`);
+      if (fallback.ok) return { data: await fallback.json(), staticGallery: false };
+    }
+    throw new Error('사진 목록을 불러오지 못했습니다.');
+  }).then(({ data, staticGallery }) => render(staticGallery ? data[projectId] ?? [] : data))
     .catch(() => gallery.append(el('p', { className: 'muted' }, '사진을 불러오지 못했습니다. 새로고침 후 다시 확인해 주세요.')));
   return gallery;
 }
+
