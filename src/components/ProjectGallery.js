@@ -50,9 +50,11 @@ export function ProjectGallery({ projectId, title }) {
       el('button', { type: 'button', className: 'gallery-thumbnail', 'aria-label': `${title} 사진 ${index + 1} 크게 보기`, onClick: () => openViewer(images, index) },
         el('img', { src: item.url, alt: `${title} · ${item.caption}`, loading: 'lazy', decoding: 'async' })),
       el('figcaption', {}, item.caption)));
-    cells.push(...videos.map(item => el('figure', {},
-      el('video', { src: item.url, controls: true, playsinline: true, preload: 'metadata', 'aria-label': `${title} · ${item.caption}` }),
-      el('figcaption', {}, item.caption))));
+    cells.push(...videos.map(item => {
+      const video = el('video', { src: item.url, controls: true, playsinline: true, preload: 'metadata', 'aria-label': `${title} · ${item.caption}` });
+      video.volume = 0.15;
+      return el('figure', {}, video, el('figcaption', {}, item.caption));
+    }));
     const heading = images.length ? (videos.length ? '프로젝트 사진·영상' : '프로젝트 사진') : '프로젝트 영상';
     gallery.append(el('h4', {}, heading), el('div', { className: 'photo-grid' }, cells));
   };
@@ -71,4 +73,3 @@ export function ProjectGallery({ projectId, title }) {
     .catch(() => gallery.append(el('p', { className: 'muted' }, '사진을 불러오지 못했습니다. 새로고침 후 다시 확인해 주세요.')));
   return gallery;
 }
-

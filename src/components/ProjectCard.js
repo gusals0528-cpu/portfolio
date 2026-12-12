@@ -1,5 +1,5 @@
 import { WorkCategory, workCategories } from './WorkCategory.js';
-import { projectDescriptions } from '../data/project-descriptions.js';
+import { projectDescriptions } from '../data/project-descriptions.js?v=20261212a';
 import { el } from '../lib/dom.js';
 import { Badge } from './Badge.js';
 import { Icon } from './Icon.js';

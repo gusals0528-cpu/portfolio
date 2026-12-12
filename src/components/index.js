@@ -6,7 +6,7 @@ export * from './Tabs.js';
 export * from './BookmarkNav.js';
 export * from './PageHeader.js';
 export * from './SkillCard.js';
-export * from './ProjectCard.js';
+export * from './ProjectCard.js?v=20261212a';
 export * from './Pagination.js';
 export * from './SelectFilter.js';
 export * from './EmptyState.js';

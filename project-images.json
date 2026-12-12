@@ -327,5 +327,47 @@
       "caption": "6_제작영상_총_조회수",
       "kind": "image"
     }
+  ],
+  "flipbook-machine-class": [
+    {
+      "kind": "image",
+      "caption": "1_CanvaAI_활동",
+      "url": "./content-images/flipbook-machine-class/1_CanvaAI_%ED%99%9C%EB%8F%99.webp"
+    },
+    {
+      "kind": "image",
+      "caption": "2_CanvaAI_활동",
+      "url": "./content-images/flipbook-machine-class/2_CanvaAI_%ED%99%9C%EB%8F%99.webp"
+    },
+    {
+      "kind": "image",
+      "caption": "3_수업과정",
+      "url": "./content-images/flipbook-machine-class/3_%EC%88%98%EC%97%85%EA%B3%BC%EC%A0%95.webp"
+    },
+    {
+      "kind": "image",
+      "caption": "4_종이재단활동",
+      "url": "./content-images/flipbook-machine-class/4_%EC%A2%85%EC%9D%B4%EC%9E%AC%EB%8B%A8%ED%99%9C%EB%8F%99.webp"
+    },
+    {
+      "kind": "image",
+      "caption": "5_종이조립활동",
+      "url": "./content-images/flipbook-machine-class/5_%EC%A2%85%EC%9D%B4%EC%A1%B0%EB%A6%BD%ED%99%9C%EB%8F%99.webp"
+    },
+    {
+      "kind": "video",
+      "caption": "6_결과물",
+      "url": "./content-images/flipbook-machine-class/6_%EA%B2%B0%EA%B3%BC%EB%AC%BC.mp4"
+    },
+    {
+      "kind": "video",
+      "caption": "7_결과물",
+      "url": "./content-images/flipbook-machine-class/7_%EA%B2%B0%EA%B3%BC%EB%AC%BC.mp4"
+    },
+    {
+      "kind": "video",
+      "caption": "8_결과물",
+      "url": "./content-images/flipbook-machine-class/8_%EA%B2%B0%EA%B3%BC%EB%AC%BC.mp4"
+    }
   ]
 }

@@ -3,8 +3,8 @@ import { ProjectTeachingHistory } from './ProjectTeachingHistory.js';
 import { el } from '../lib/dom.js';
 import { Badge } from './Badge.js';
 import { WorkCategory, workCategories } from './WorkCategory.js';
-import { ProjectGallery } from './ProjectGallery.js?v=20261208j';
-import { projectDescriptions } from '../data/project-descriptions.js';
+import { ProjectGallery } from './ProjectGallery.js?v=20261212a';
+import { projectDescriptions } from '../data/project-descriptions.js?v=20261212a';
 export function projectDisplayTitle(project) {
   const prefix = project.title.match(/^(\d{4}(?:\s*[~～–-]\s*\d{4})?)\s+/);
   return prefix && prefix[1].replace(/\s/g, '') === (project.period || '').replace(/\s/g, '')
@@ -41,4 +41,3 @@ export function ProjectDetails(project) {
             project.role ? el('p', {}, project.role) : null))) : null,
     ProjectGallery({ projectId: project.id, title: project.title }));
 }
-

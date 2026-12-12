@@ -159,7 +159,13 @@ projects.push({
   tags: ['Gemini'], skillIds: [],
   category: 'teaching', categories: ['teaching', 'curriculum'],
 });
+projects.push({
+  id: 'flipbook-machine-class', title: '자체 개발 교구 강의',
+  institution: '', period: '2026.12', role: '교구·교안 제작 · 납품 · 강의',
+  summary: '직접 개발한 플립북 머신에 미술·Canva AI·프롬프트 학습을 연결한 수업.',
+  tags: ['교안 제작', '강의', '교구 제작', '미술', 'Canva AI', '프롬프트 활용'],
+  skillIds: ['canva'], category: 'teaching', categories: ['teaching', 'curriculum'],
+});
 experience.find(row => row.institution === '인천연수초등학교').description = 'AI·디지털 기기 활용 지원, 5학년 Canva 영상·6학년 Gemini·AI 리터러시 교안 제작 및 강의';
 experience.push({ period: '2025.10', institution: '테크노파크', role: '강사 · 교안 제작',
   description: '과학관 연계 협력 프로그램 교구 3D 모델링·제작 및 강의' });
-
